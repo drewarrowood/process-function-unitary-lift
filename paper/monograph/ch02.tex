@@ -1,0 +1,66 @@
+\chapter{Two roles in one definition}
+\label{ch:two}
+
+A definition can look like a single modal claim because it is written as one sentence. The sentence that matters here has the shape: for all tuples of a certain kind, there exists a unique tuple of another kind satisfying a stated equation. The quantifiers are not stylistic. They bind different variables. The universal quantifier binds tuples of functions. The existential quantifier binds tuples of values. A uniqueness clause is a cardinality restriction on the existential quantifier. Once the variables are named, it is no longer optional to treat the clauses as one modality. They could still have been necessarily equivalent. The formalism shows they are not. This chapter says what each clause is before any example is asked to illustrate it. The examples in the next chapter are then able to fail one clause without failing the other, which is the test that the clauses were distinguished in the right place.
+
+\section{The menu}
+
+Fix a finite set of parties. Each party has an input alphabet and an output alphabet, both finite and nonempty. A local map for a party is a function from that party's input alphabet to its output alphabet. A substitution is a choice of one local map for each party. The set of substitutions is a product. If party \(k\) has a set \(F_k\) of available local maps, a substitution is an element of \(\prod_k F_k\). Nothing in this description says that the product is a set of possible worlds, a set of concrete objects, or a set of actions an experimenter can perform. It is a set of mathematical tuples. Substitution-possibility, as the term is used in this book, is membership in that set, or in whatever subset of it a given model chooses to quantify over. When the model quantifies over the full product, every substitution is substitution-possible relative to the model.
+
+Membership is cheap, and the cheapness is the point. To be a case is not to be a solution. A menu can list a dish that the kitchen cannot produce from the ingredients the dish requires. The listing is still a listing. Philosophers sometimes reserve ``possible'' for what can obtain. The menu-reading of the universal quantifier is weaker. It says only that the definition poses a question about that substitution. Posing a question about a substitution is not asserting that the substitution occurs, and it is not asserting that the question has a unique answer.
+
+There is a stronger reading, and it is a different thesis. The stronger reading says that each substitution corresponds to a metaphysically possible way the parties could be, and that the product corresponds to the free recombination of those ways. Chapter~\ref{ch:rec} asks what Lewis's principle would require before that stronger reading is earned. Until that chapter, substitution-possibility is only the weak reading. The weak reading is already enough to generate the separations, because the separations are separations inside the model. They do not need the strong reading, and the strong reading is not inferred from them.
+
+The weak reading still does modal work. It blocks a family of inferences that treat a bad solution set as a deletion from the menu. If a substitution has no history, one may not conclude that the substitution was not in the product. If a substitution has two histories, one may not conclude that the local maps were not independently specifiable. Those inferences confuse the question with the answer. The weak reading exists in order to make the confusion visible. A term that did not do that work could be dropped. This one does that work, and it does not do more.
+
+\section{The solution set}
+
+A wiring assigns to each party a function from the tuple of all outputs to that party's input. The wiring is not itself a local map. It is the pattern by which outputs determine the inputs that the local maps then see. Given a substitution \((f_k)\) and a wiring \(w\), an output tuple \(o\) is a fixed point when \(o = (f_k(w_k(o)))_k\). The solution set of the substitution is the set of such fixed points. A history is an element of that set. History-compossibility, in the strict sense of the process-function definition, is the claim that the solution set has exactly one element.
+
+Three numerical outcomes are possible for a finite substitution, and they are not interchangeable.
+
+The solution set may be empty. Then there is no output tuple that satisfies the local maps together with the wiring. The joint claim fails by absence. It does not follow that any single local map was ill-defined. Each local map is a total function on its alphabet. The failure is a failure of joint satisfaction.
+
+The solution set may have more than one element. Then the joint claim of uniqueness fails by surplus. Existence does not fail. A modality that says only ``a history is possible'' is true of this case and true of the unique case, and therefore too coarse for the definition. The definition asks for a cardinality, not for a nonempty set.
+
+The solution set may have exactly one element. Then the history claim holds for that substitution. It still may not hold for every substitution. The process-function condition is the universal closure of the cardinality claim. One successful substitution is an instance. The condition is a claim about the menu.
+
+Existence and uniqueness are separable even before the menu is considered. A substitution can exist as a mathematical object and have an empty solution set. A substitution can have a nonempty solution set that is not a singleton. The process-function condition demands both, for every substitution. A theory that advertised ``consistency'' without saying whether it meant existence, uniqueness, or both, would be hiding the cardinality. This book uses ``history-compossibility'' for the singleton claim and says ``existence'' and ``uniqueness'' when only one of them is at issue.
+
+\section{Jointness}
+
+The impossibility in the empty case is joint. That word is doing work that ``impossible'' alone does not do.
+
+Take two local maps on a shared bit, one copying and one flipping. Each map is a perfectly ordinary function. There is no difficulty in specifying either of them. There is a difficulty in finding a pair of output bits that, fed through the wiring that returns each party's output as the other's input, and then through the two maps, yields the same pair. The difficulty is not inside either function. It is in the demand that one pair serve both functions at once, given how the wiring routes outputs to inputs.
+
+Jointness is not a metaphor for entanglement, metaphysical or physical. It is the syntax of a simultaneous equation. A simultaneous equation can fail to have a solution even though each equation, taken alone with the other variable regarded as a parameter, is fine. The copy map, given an input, has an output. The flip map, given an input, has an output. The routing makes each map's input depend on the other's output. The simultaneous system is the whole of that dependence. Saying that the flip is impossible would locate the failure in one function. The function is total. The failure is in the system.
+
+The same point applies to surplus. Two solutions are two ways for the values to fit together. They are not two ways for a single map to be ambiguous. The copying maps are not ambiguous. Each is a function. The ambiguity, if one calls the surplus an ambiguity, is an ambiguity of the joint system. A demand to ``know which history'' can be added by an agent who wants a prediction. The surplus is there before the agent is. Chapter~\ref{ch:obj} returns to the epistemic reading and rejects it as a reading of the cardinality.
+
+\section{Order is a third thing}
+
+A dependence graph can be drawn from a wiring by putting an edge from one party's output to another party's input when the second party's input function depends on the first party's output. The graph may be acyclic. It may contain a cycle. Acyclicity is not a clause of the process-function definition. The definition counts fixed points. It does not ask for a topological order.
+
+This is why a unique history is not an ordered history. Uniqueness says there is one tuple. An order would say that the tuple can be produced by solving one coordinate from earlier coordinates. A cyclic wiring can have one tuple and no such production. The three-bit rule in the next chapter is the example. It is not an example of time travel. It is an example of a Boolean system whose dependency graph is cyclic and whose solution set, for every substitution of binary maps, is a singleton. The metaphysical picture on which a cycle is automatically an impossible history is a picture with an extra premise. The premise is not in the definition.
+
+Hausman and Woodward, whose text is read in Chapter~\ref{ch:cause}, restrict the graphs they discuss to acyclic graphs, and their modularity condition is a condition on the invariance of equations under interventions that set variables. That is a different structure. It is mentioned here only to flag that ``order'' in their paper is not the cardinality in this definition. The flag is not yet the comparison. The comparison waits until their statements have been quoted.
+
+\section{A third role, not a third modality of the same family}
+
+The canonical unitary biconditional adds a third claim. Call it loop-possibility: the closed loop built from the canonical extension is unitary for every local unitary and every matched finite ancilla. The theorem says that loop-possibility holds of a wiring if and only if the wiring is a process function, that is, if and only if every substitution has exactly one history. Loop-possibility is therefore necessarily equivalent, inside the model and for this construction, to the universal history claim. It is not necessarily equivalent to substitution-possibility. Every wiring has a menu of substitutions one can ask about. Not every wiring has loop-possibility. The copy-and-flip wiring can be asked about. Its loop, under the local unitaries that encode the copy and the flip, fails to be unitary, because a column norm records the number of fixed points and that number is zero.
+
+Loop-possibility is also not the bare existence of a reversible encoding. The encoding \(U\lvert o,e\rangle = \lvert w(o)+e, o\rangle\) is a permutation for every wiring, including those whose solution sets are empty or doubleton. A permutation is a bijection of a basis. Loop-possibility is a universal claim about a family of closed loops. The two are easy to collapse because both use the word ``reversible'' in nearby sentences. They are not the same sentence.
+
+The necessity connecting loop-possibility to the history claim is discussed in Chapter~\ref{ch:nec}. For this chapter it is enough to locate the third claim on the history side of the distinction, not on the menu side, and not on the side of the bare permutation. A reader who remembers only that ``the reversible extension works exactly when the histories are unique'' has remembered the biconditional only if ``reversible extension'' means the closed loop under all matched local unitaries, and ``unique'' means unique for every substitution. Both restrictions are part of the claim. Dropping either one produces a sentence the theorem does not say.
+
+\section{What the roles are not}
+
+They are not grades of metaphysical necessity in the sense of a law that holds in every possible world of concrete objects. No such world has been quantified over.
+
+They are not epistemic modalities. The empty set is empty whether or not anyone looks. The doubleton has two elements whether or not anyone can predict which would be seen. An agent's uncertainty can be added. It is not the cardinality.
+
+They are not causal modalities. Nothing in the menu or the solution set says that one event produces another. A causal reading can be proposed by identifying local maps with interventions and histories with records. The identification is a further premise. Chapters~\ref{ch:cause} and~\ref{ch:impl} say what that premise would have to look like in two different literatures. They do not insert the premise into the definition.
+
+They are not claims of actuality. ``There is a unique tuple'' uses an existential quantifier over symbols. It does not say that a tuple is the one that happened. The difference between a solution and an occurrence is the difference Chapter~\ref{ch:tables} will mark by computing solutions that no one has built, and that Chapter~\ref{ch:work} will mark by refusing to treat an invented workshop as a place.
+
+The roles are claims about a finite formalism. That is a smaller brief than a theory of modality. It is large enough to correct a pattern of inference: from a bad cardinality, infer a deletion from the menu; from a full menu, infer a full set of histories; from a unique history, infer an order; from a unitary permutation, infer the history claim; from the history claim, infer a device. Each inference crosses roles. The rest of the book is the crossing, made visible on tables and then checked against texts that quantify over different things.
