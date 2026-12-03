@@ -1,0 +1,68 @@
+\chapter{Definitions, sketches, provenance}
+\label{app:tech}
+
+This appendix states the definitions and the proof sketches the main text relies on. It does not claim new theorems. Each block ends with a provenance note: where the claim comes from, and what this book did not re-check. The main text's modal argument uses the claims only at the strength the provenance allows.
+
+\section{Alphabets, substitutions, histories}
+
+Let each party \(k\) have finite nonempty alphabets \(I_k\) and \(O_k\). A local map is a function \(f_k\colon I_k\to O_k\). A substitution is a tuple \((f_k)\). A wiring is a tuple of maps \(w_k\) from the product of the output alphabets to \(I_k\). An output tuple \(o\) is a fixed point of the substitution on the wiring when \(o_k = f_k(w_k(o))\) for every \(k\). The wiring is a process function when every substitution has exactly one fixed point.
+
+Provenance. The definition is Baumeler and Wolf's finite fixed-point condition, as used in the public technical note and in the Physical Review A draft. This book recomputed the two-party slice for \(w(a,b)=(b,a)\) and the identity substitution of the three-bit rule. It did not re-enumerate all sixty-four substitutions of the three-bit rule. The claim that every one of them has a unique solution is used as a published fact, not as a proof given in this appendix.
+
+\section{The canonical extension and the loop}
+
+For any wiring, not only for process functions, identify each input alphabet with a cyclic group of the same order and define
+\[
+U\lvert o\rangle\lvert e\rangle = \lvert w(o)+e\rangle\lvert o\rangle.
+\]
+This is a permutation of a finite basis, hence unitary as an operator. Let \(V_k\) be unitary from \(I_k\otimes X_k\) to \(O_k\otimes Y_k\) with \(|I_k|\,|X_k|=|O_k|\,|Y_k|\) and with the ancillas finite-dimensional. The closed loop has matrix elements
+\[
+M\bigl[(s,y),(e,x)\bigr]
+= \prod_k V_k\bigl[(s_k,y_k),(w_k(s)+e_k,x_k)\bigr].
+\]
+
+Provenance. The formula for \(U\) and for \(M\) is the one in the public note and the Physical Review A draft. The observation that \(U\) is a permutation for every \(w\) is immediate from the formula and is part of what the main text means by the bare permutation. It is not an implementation.
+
+\section{Exclusivity and the forward direction}
+
+If \(w\) is a process function and \(s\neq s'\), some party \(k\) has \(s_k\neq s'_k\) and \(w_k(s)=w_k(s')\). Otherwise \(w_k(s)=w_k(s')\) would imply \(s_k=s'_k\) for every \(k\), and one could define a substitution with both \(s\) and \(s'\) as fixed points by sending the shared input values to the respective outputs and defining the maps arbitrarily elsewhere. The two clauses agree where the inputs coincide.
+
+If \(w\) is a process function, the Gram matrix of the rows of \(M\) factors as a product over parties of sums of products of matrix elements of \(V_k\). Where \(w_k(s)=w_k(s')\), the inner sum is an inner product of rows of the unitary \(V_k\). If \(s=s'\), every factor is such an inner product and the result is the identity on the output ancillas. If \(s\neq s'\), exclusivity supplies a party whose factor vanishes. So \(MM^{\dagger}=1\). Matched dimensions make \(M\) square, so \(M\) is unitary. Ancilla dimensions enter through squareness. The argument does not assume a product state on the ancillas.
+
+Provenance. This is the forward half of the canonical equivalence, sketched from the Physical Review A draft, which condenses the public note. This book does not re-expand every index. A reader who wants the fully indexed proof should use that note. The sketch is enough to see that the forward direction uses the process-function hypothesis via exclusivity, and that it quantifies over all matched local unitaries.
+
+\section{The converse}
+
+Suppose a substitution \(f\) has \(N\neq 1\) fixed points. Take \(X_k=O_k\), \(Y_k=I_k\), and \(V_k\lvert i,x\rangle = \lvert f_k(i)+x, i\rangle\). Each \(V_k\) is a permutation, hence unitary, and the dimensions match. The squared norm of the column of \(M\) indexed by the zero ancilla equals \(N\). So \(M\) is not an isometry.
+
+Provenance. This is the converse in the Physical Review A draft. It uses one family of local unitaries. It does not say that an arbitrary purification fails exactly when \(N\neq 1\). The main text's refusal of an arbitrary-purification reading rests on this limitation of the converse, which is a limitation of the proof that exists, not a gap this book claims to fill.
+
+\section{Instruments}
+
+A local completely positive trace-preserving map dilates to an isometry on a finite environment by Stinespring's theorem \citep{stinespring1955}. Pad both sides with finite junk spaces so the dimensions match, and extend the isometry to a unitary. The forward direction supplies a unitary loop. Discard the environments. The link product is multilinear, so the original instruments yield a trace-preserving completely positive map from the source side to the sink side.
+
+Provenance. Stinespring, \emph{Proceedings of the American Mathematical Society} 6 (1955): 211--216. The padding argument is the one in the public note. It uses finite dimension. No continuous claim is made.
+
+\section{The witness, only as far as this book uses it}
+
+For each output string \(o\in\{0,1\}^3\), let \(H\) be the three-qubit Hadamard and let \(m_o(z)\) be the exponents in the table printed in the Physical Review A draft, \(z\) in binary order. Set \(U_o = H\,\mathrm{diag}(i^{m_o(z)})\,H\). Let
+\[
+\phi = \frac{\lvert 011\rangle + e^{-i\pi/4}\lvert 100\rangle}{\sqrt{2}},
+\]
+and \(p(i\mid o) = \lvert\langle i\rvert U_o\phi\rvert^2\). A linear functional \(L\) with integer coefficients \(g_{io}\), also printed in that draft, satisfies \(L(p) = 1/4 - (3/16)\sqrt{2} < 0\). The contraction was checked for that draft from the printed tables. This book does not repeat the arithmetic. It relies on that check.
+
+Nonnegativity of \(L\) on all three-bit process functions is an enumeration in the public archive: 744 such wirings, the bound tight on 418 of them. This book does not repeat the enumeration. Purity of the board, as vanishing of 2232 cyclotomic Pauli coefficients or as an equivalent finite multilinear check, is likewise an archive fact, not reproduced here. Validity of \(p\) as a classical process under all local stochastic maps is a further finite identity in the archive, not reproduced here.
+
+The board is a frame-rotated time reverse of a Lugano purification in the family of Gu\'erin and Brukner \citep{guerin2018}, with one conditional bit flip replaced by a square root of that flip. Archive checks not reproduced here are those of the public repository \citep{archive}. It is not a new device. The separation is in the computational basis. Another basis need not repeat it.
+
+Provenance summary for the main text. The sign of \(L\) is used only as a computed separation of a distribution from a number. The exclusion from the convex hull is used only conditionally on the enumeration, and the main text says so. No modal necessity is inferred from the sign.
+
+\section{Infinite exclusivity, stated as a limit}
+
+If two distinct global assignments agree on the wiring's inputs at every coordinate where they differ in output, one can try to build a substitution with both as fixed points. Exclusivity is the contrapositive, in the finite case, of the process-function hypothesis. The same contrapositive idea, for an infinite product, still yields at most one fixed point for an exclusive map. It does not yield existence. Whether every exclusive Baire-class-one self-map of \(\{0,1\}^{\mathbb{N}}\) has a fixed point is open. The question is not used as a lemma anywhere in the main text.
+
+Provenance. The openness is the standing limit of the public note. This book does not claim progress on it.
+
+\section{What the appendix is not}
+
+It is not a new proof of the three-bit enumeration, the 744 count, the 2232 coefficients, or the stochastic validity identity. It is not a proof about continuous variables, arbitrary purifications, complexity, or devices. It is a map from the modal claims in the main text to the mathematical claims they are allowed to use, with the external checks marked as external. A reader who wants a modal conclusion stronger than that map allows has been told, by the map, that the conclusion is not in the mathematics this book is willing to call proved here.

@@ -1,0 +1,68 @@
+\chapter{Tables}
+\label{ch:tables}
+
+The separations should be computed, not gestured at. This chapter works three wirings. The first two are two-party wirings on a shared bit. The third is the three-bit rule. A short complete menu for one two-party wiring is written out far enough that a reader can see the cardinality change when a single local map changes, and can see that the menu itself does not change. No device is described. The tuples are symbols.
+
+\section{Copy and flip}
+
+Two parties, \(A\) and \(B\), each emit a bit and receive a bit. The wiring returns \(B\)'s output as \(A\)'s input and \(A\)'s output as \(B\)'s input. In symbols, \(w(a,b) = (b,a)\). This wiring is a mathematical function from pairs to pairs. It is not a claim about wires in a room.
+
+Let \(A\)'s local map be the identity, \(f_A(x) = x\). Let \(B\)'s local map be the flip, \(f_B(x) = 1-x\). A candidate history is a pair \((a,b)\) such that \(a = f_A(b)\) and \(b = f_B(a)\). The first equation says \(a = b\). The second says \(b = 1-a\). Together they say \(a = 1-a\), which no bit satisfies. The solution set is empty.
+
+Both maps are in the product of the four binary functions with itself. The substitution is substitution-possible in the weak sense. History-compossibility fails by emptiness. It is a mistake to relocate the failure into the flip, as if the flip had been an inadmissible substitution. The flip is a total function on \(\{0,1\}\). The same flip, paired with a different map or placed in a different wiring, need not empty the solution set. The emptiness is a fact about this pair of equations.
+
+The same wiring with the same method shows the surplus. Let both maps be the identity. Then \(a = b\) and \(b = a\). Both \((0,0)\) and \((1,1)\) are solutions. The solution set has two elements. Existence holds. Uniqueness fails. A person who says ``a history is possible'' has said something true and incomplete. The definition of a process function requires completeness of a particular kind: a singleton.
+
+Now change only \(B\)'s map from the identity to the constant function \(f_B(x) = 0\). The equations are \(a = b\) and \(b = 0\), so \(a = 0\). The only solution is \((0,0)\). The menu did not shrink. One coordinate of one substitution changed, and the cardinality went from two to one. Cardinality is sensitive to the substitution. Membership of the substitution in the product is not.
+
+\section{A slice of the menu}
+
+There are four functions from a bit to a bit: the constant \(0\), the constant \(1\), the identity, and the flip. Call them \(c_0\), \(c_1\), \(\mathrm{id}\), and \(\mathrm{fl}\). The product has sixteen substitutions. For the wiring \(w(a,b)=(b,a)\), each substitution is a pair of these functions, and the fixed-point equations are \(a = f_A(b)\) and \(b = f_B(a)\). The sixteen solution sets can be written down. Doing so is tedious and useful, because it makes the quantifier visible as a list rather than as a gesture toward ``all possible interventions.''
+
+If both parties use \(c_0\), the only solution is \((0,0)\). If both use \(c_1\), the only solution is \((1,1)\). If \(A\) uses \(c_0\) and \(B\) uses \(c_1\), the equations require \(a=0\) and \(b=1\), and also, because each input is the other's output, \(a = f_A(b) = 0\) is compatible with \(b=1\), and \(b = f_B(a) = 1\) is compatible with \(a=0\). The pair \((0,1)\) works, and no other pair does. If \(A\) uses \(c_1\) and \(B\) uses \(c_0\), the only solution is \((1,0)\). Constants against constants yield singletons. The values are forced by the constants, and the routing happens to agree with those forced values. That agreement is a special case. It is not a general fact about constants.
+
+Identity against identity yields \(\{(0,0),(1,1)\}\), as above. Flip against flip: \(a = 1-b\) and \(b = 1-a\), which is the same equation twice. Both \((0,1)\) and \((1,0)\) work. Again a doubleton. Identity against flip, and flip against identity, yield the empty set, as in the first calculation. The two mixed cases of identity and flip are the cases people remember, because they look like a paradox. They are two cells of a sixteen-cell table. The paradox, so called, is a cardinality.
+
+Identity against \(c_0\): \(a = b\) and \(b = 0\), so only \((0,0)\). Identity against \(c_1\): only \((1,1)\). Flip against \(c_0\): \(a = 1-b\) and \(b = 0\), so \(a = 1\), and the pair \((1,0)\) works. Flip against \(c_1\): \(b=1\) and \(a=0\), so \((0,1)\). The remaining mixed cases with the parties swapped are similar singletons. The pattern is not that ``deterministic maps have unique histories.'' Identity and flip are deterministic and, paired with each other in the ways just listed, do not.
+
+What the slice shows is the independence of the two roles across a whole product, not merely across two anecdotes. Every one of the sixteen pairs is a substitution. The product is full. The cardinalities are not uniform. Some cells are empty, some are doubletons, some are singletons. A principle that inferred unique history-compossibility from the fullness of the product would be false of this wiring. A principle that inferred a hole in the product from an empty cell would also be false. The product is what it was defined to be. The cells are what the equations say.
+
+This wiring is not a process function. The definition fails because of the empty cells and the doubletons, not because some function was omitted from the menu. That is the modal profile of a non-process-function in miniature. The profile is checkable by a finite search. The search is the act of filling the sixteen cells. It decides a mathematical question. It does not decide that a machine with two components has been built, and it does not decide a complexity class. Sixteen is small. The smallness is the point of the illustration, not a limitation that a later asymptotic claim is waiting to remove. There is no asymptotic claim.
+
+\section{The three-bit rule}
+
+The third wiring is the map
+\[
+w(a,b,c) = (\lnot b \land c,\ \lnot c \land a,\ \lnot a \land b)
+\]
+on bits. It is the rule Baumeler and Wolf discuss as a logically consistent classical process without a fixed causal order, and it is the rule the public note uses as the cyclic example. Each coordinate depends on the other two outputs. There is no ordering of the three coordinates in which each depends only on earlier ones. The dependence graph contains cycles.
+
+For the three identity maps, a history \((a,b,c)\) satisfies \(a = \lnot b \land c\), \(b = \lnot c \land a\), and \(c = \lnot a \land b\). The tuple \((0,0,0)\) works: each conjunction has a false conjunct. Suppose \(a=1\). Then the first equation requires \(\lnot b \land c = 1\), so \(b=0\) and \(c=1\). The second equation then says \(b = \lnot c \land a = \lnot 1 \land 1 = 0\), which agrees with \(b=0\). The third says \(c = \lnot a \land b = 0 \land 0 = 0\). But \(c\) was \(1\). Contradiction. The symmetric arguments rule out any tuple with a \(1\). The only solution for the three identities is \((0,0,0)\).
+
+The process-function claim is stronger than this one substitution. It says that every triple drawn from the four binary functions has exactly one solution. That universal claim is part of the published account of this rule. This chapter does not reprint a sixty-four-row table. A reader who wants the enumeration can run it: the search is finite. What this chapter uses is the published fact, whose provenance is the literature and the public note rather than a new proof, together with the one substitution just computed in full. The modal point does not need all sixty-four rows on the page. It needs one cyclic substitution with a singleton, and the assurance, flagged as not re-derived here, that the other substitutions are singletons too. If that assurance is withheld, the computed substitution still separates uniqueness from acyclicity for one case. The full process-function status of the rule is a stronger, external fact. The appendix says so.
+
+The contrast with the two-party slice is the contrast that matters. In the two-party slice, a full menu coexists with empty and doubleton cells. In the three-bit rule, a full menu coexists with singletons and with cycles. Fullness of the menu predicts neither emptiness nor uniqueness nor acyclicity. Each of those is a further fact. The formalism is, in that sense, a machine for producing counterexamples to slides between the facts. It is not a machine for producing a cosmology.
+
+\section{What a cardinality is evidence for}
+
+A computed cardinality is evidence for a mathematical claim about an equation. It is evidence that the solution set has the size the computation found, relative to the functions written down. It is not evidence for any of the following, and the temptations to treat it as such are distinct enough to list.
+
+It is not evidence that a substitution was absent from the menu. The sixteen-cell slice includes the empty cells as cells.
+
+It is not evidence that an agent is ignorant. The doubleton \(\{(0,0),(1,1)\}\) is a set with two members. An agent might not know which member she would see if a device were built. No device was specified. The set has two members anyway.
+
+It is not evidence of an order. The singleton \(\{(0,0,0)\}\) for the three identities does not come with a sequence in which the zeros were produced. The equations are simultaneous.
+
+It is not evidence of actuality. The symbols \(0\) and \(0\) and \(0\) satisfy three Boolean equations. Satisfaction is not an event.
+
+It is not evidence that the canonical loop is unitary, except by way of the biconditional, and the biconditional applies to the universal claim, not to a single cell. One singleton cell does not make a wiring a process function. The two-party slice has singleton cells and is not a process function.
+
+It is not evidence of a speedup or of an uncomputable residue. The cells were filled by inspection. Inspection is a search. The search halts.
+
+These negatives are the modal content of the tables. They are modest, and they are stable under the addition of further rows. A larger table with the same mixture of cardinalities would show the same separations. A table that happened to be all singletons would be a process function if the menu was full, and it would still not show order, actuality, or implementation. The three-bit rule is that kind of table, on the published account. Its extra interest is the cycle, not a hidden metaphysical residue behind the singleton.
+
+\section{Relative necessity, previewed on the table}
+
+Chapter~\ref{ch:nec} will separate grades of necessity. The table already shows the phenomenon those grades are meant to capture. Relative to the substitution \((\mathrm{id},\mathrm{id})\) on the two-party wiring, each of \((0,0)\) and \((1,1)\) is a solution, so neither is the unique solution. Relative to \((\mathrm{id},c_0)\), \((0,0)\) is the unique solution. The same pair of symbols is, in one cell, not necessary even relative to the cell, and in another cell, the only solution. ``Necessary relative to the maps'' is a statement about a cell. It does not survive the move to a neighboring cell. A metaphysical necessity that survived every substitution would be a pair that solved every cell. No pair does. \((0,0)\) fails as soon as a constant-\(1\) map is introduced in the way computed above.
+
+That fragility is not a defect in the notion of a solution. It is the difference between a fact about one equation and a fact about all equations in a family. The process-function condition is a fact of the second kind, when it holds. Relative uniqueness is a fact of the first kind. The biconditional is a fact of a third kind: an equivalence between two universal claims. Keeping the three kinds in separate sentences is the discipline the table imposes. The next chapter imposes the same discipline in ordinary language, on cases that are explicitly not tables of a laboratory.

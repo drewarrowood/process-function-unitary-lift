@@ -1,0 +1,47 @@
+\documentclass[11pt,openany]{book}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{tgtermes}
+\usepackage{setspace}
+\setstretch{1.12}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdftitle={Two Modalities in One Quantifier},pdfauthor={}]{hyperref}
+\usepackage[authoryear,round]{natbib}
+\setcitestyle{aysep={}}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\pagestyle{plain}
+\title{Two Modalities in One Quantifier\\[0.4em]
+\large A short monograph expanding a draft for \emph{Philosophical Studies}}
+\author{}
+\date{Draft. Not submitted to any press.}
+\begin{document}
+\frontmatter
+\maketitle
+\begin{center}
+\parbox{0.9\textwidth}{\small This is a draft monograph. It has not been submitted to a press, a journal, or a repository that would constitute publication. It expands the argument of the draft ``Two modalities in one quantifier.'' It is not a concatenation of the other public drafts of the same mathematics. Affiliation, funding, and competing interests are pending. Generative assistance is disclosed in the back matter.}
+\end{center}
+\tableofcontents
+\mainmatter
+\input{monograph/ch01}
+\input{monograph/ch02}
+\input{monograph/ch03}
+\input{monograph/ch04}
+\input{monograph/ch05}
+\input{monograph/ch06}
+\input{monograph/ch07}
+\input{monograph/ch08}
+\input{monograph/ch09}
+\input{monograph/ch10}
+\input{monograph/ch11}
+\input{monograph/ch12}
+\input{monograph/ch13}
+\appendix
+\input{monograph/appa}
+\backmatter
+\input{monograph/back}
+\bibliographystyle{plainnat}
+\bibliography{monograph}
+\end{document}
